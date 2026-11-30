@@ -9,9 +9,23 @@ transform = transforms.Compose([
                             transforms.Normalize(mean, std)
                             ])
 
-#train_dataset = datasets.CIFAR10(root="data", train=True, download=True, transform=transform)
+train_transform = transforms.Compose([
+                            transforms.RandomCrop(32, padding=4),
+                            transforms.RandomHorizontalFlip(),
+                            transforms.ToTensor(),
+                            transforms.Normalize(mean, std)
+                            ])
+
+
+train_dataset = datasets.CIFAR10(root="data", train=True, download=True, transform=train_transform)
+train_loader = torch.utils.data.DataLoader(train_dataset, batch_size=128, shuffle=True)
+
 test_dataset = datasets.CIFAR10(root="data", train=False, download=True, transform=transform)
 test_loader = torch.utils.data.DataLoader(test_dataset, batch_size=500, shuffle=False)
+
+calib_dataset = datasets.CIFAR10(root="data", train=True, download=True, transform=transform)
+calib_loader = torch.utils.data.DataLoader(calib_dataset, batch_size=128, shuffle=True)
+
 
 #print(len(train_dataset))
 
